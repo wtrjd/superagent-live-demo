@@ -22,3 +22,20 @@ test('theme toggle switches dark mode on and off', () => {
   assert.match(html, /setAttribute\('aria-pressed', String\(isDark\)\)/)
   assert.match(html, /body\.dark\s*\{/)
 })
+
+test('index.html has a text-only 立即体验 primary button below the main heading', () => {
+  const button = html.match(/<button[^>]*class="cta-button"[^>]*>([^<]*)<\/button>/)
+  assert.ok(button, 'primary cta button should exist')
+  assert.equal(button[1].trim(), '立即体验')
+  assert.match(button[0], /type="button"/)
+  const headingEnd = html.indexOf('</h1>')
+  const buttonStart = html.indexOf('class="cta-button"')
+  const cardsStart = html.indexOf('<div class="cards"')
+  assert.ok(headingEnd < buttonStart && buttonStart < cardsStart, 'button should sit below the heading and above the cards')
+  assert.doesNotMatch(button[0], /<svg|<img|icon/i)
+})
+
+test('primary button uses the confirmed brand color and hover style', () => {
+  assert.match(html, /\.cta-button\s*\{[^}]*color:\s*#ffffff;[^}]*background-color:\s*#E1251B;[^}]*border-radius:\s*8px;[^}]*\}/i)
+  assert.match(html, /\.cta-button:hover\s*\{[^}]*background-color:\s*#C81E16;[^}]*\}/i)
+})

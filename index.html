@@ -43,6 +43,9 @@
     .theme-toggle { position: fixed; top: 20px; right: 24px; padding: 8px 14px; font: inherit; font-size: 14px; line-height: 1.4; color: var(--button-text); background: var(--button-bg); border: 1px solid var(--button-border); border-radius: 8px; box-shadow: 0 2px 8px var(--surface-shadow); cursor: pointer; transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
     .theme-toggle:hover { border-color: var(--focus-ring); }
     .theme-toggle:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+    .cta-button { display: inline-flex; align-items: center; justify-content: center; margin-top: 4px; padding: 12px 28px; font: inherit; font-size: 16px; font-weight: 600; line-height: 1.4; color: #ffffff; background-color: #E1251B; border: none; border-radius: 8px; cursor: pointer; transition: background-color 0.2s ease; }
+    .cta-button:hover { background-color: #C81E16; }
+    .cta-button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -50,6 +53,7 @@
   <div class="container" id="home">
     <h1>欢迎来到智研团队主页 👋</h1>
     <p>这是 DeepSeek SuperAgent 的真实 GitHub 演示仓库。你可以直接提 Issue 或评论，让 AI 数字同事在后台改代码、跑测试并开 PR。</p>
+    <button type="button" class="cta-button" id="cta-button">立即体验</button>
     <div class="cards">
       <div class="card">
         <h3>⚡ 异步执行</h3>
