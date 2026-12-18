@@ -13,7 +13,7 @@ test('index.html fixes the title typo', () => {
 test('index.html has a top-right theme toggle button', () => {
   const button = html.match(/<button[^>]*id="theme-toggle"[^>]*>([^<]+)<\/button>/)
   assert.ok(button, 'theme toggle button should exist')
-  assert.equal(button[1].trim(), '切换深色模式')
+  assert.equal(button[1].trim(), '🌙 夜间模式')
   assert.match(html, /\.theme-toggle\s*\{[^}]*position:\s*fixed;[^}]*top:[^}]*right:/s)
 })
 
