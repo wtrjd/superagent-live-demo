@@ -40,6 +40,18 @@ test('primary button uses the confirmed brand color and hover style', () => {
   assert.match(html, /\.cta-button:hover\s*\{[^}]*background-color:\s*#C81E16;[^}]*\}/i)
 })
 
+test('index.html opens with the opening sentence', () => {
+  const opening = html.match(/<p>\s*象牙胡同\s*<\/p>/)
+  assert.ok(opening, 'opening sentence "象牙胡同" should exist')
+  const containerStart = html.indexOf('<div class="container" id="home">')
+  const headingStart = html.indexOf('<h1>')
+  assert.ok(containerStart < opening.index && opening.index < headingStart, 'sentence should sit inside the container above the heading')
+  const between = html.slice(containerStart, opening.index)
+  assert.match(between, /^<div class="container" id="home">\s*$/, 'sentence should be the first content inside the container')
+  const trailing = html.slice(opening.index + opening[0].length, headingStart)
+  assert.match(trailing, /^\s*$/, 'sentence should sit directly before the main heading')
+})
+
 test('index.html ends with the closing sentence', () => {
   const closing = html.match(/<p>\s*你好我好大家好\s*<\/p>/)
   assert.ok(closing, 'closing sentence "你好我好大家好" should exist')
