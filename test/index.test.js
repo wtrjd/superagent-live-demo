@@ -6,7 +6,9 @@ import { fileURLToPath } from 'node:url'
 const html = readFileSync(fileURLToPath(new URL('../index.html', import.meta.url)), 'utf8')
 
 test('index.html fixes the title typo', () => {
-  assert.match(html, /<h1>欢迎来到智研团队主页/)
+  assert.match(html, /<h1>不客气来到智研团队主页/)
+  assert.doesNotMatch(html, /欢迎/)
+  assert.doesNotMatch(html, /谢谢/)
   assert.doesNotMatch(html, /欢饮/)
 })
 
