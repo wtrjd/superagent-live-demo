@@ -39,3 +39,14 @@ test('primary button uses the confirmed brand color and hover style', () => {
   assert.match(html, /\.cta-button\s*\{[^}]*color:\s*#ffffff;[^}]*background-color:\s*#E1251B;[^}]*border-radius:\s*8px;[^}]*\}/i)
   assert.match(html, /\.cta-button:hover\s*\{[^}]*background-color:\s*#C81E16;[^}]*\}/i)
 })
+
+test('index.html ends with the closing sentence', () => {
+  const closing = html.match(/<p>\s*你好我好大家好\s*<\/p>/)
+  assert.ok(closing, 'closing sentence "你好我好大家好" should exist')
+  const closingStart = closing.index
+  const cardsStart = html.indexOf('<div class="cards"')
+  const scriptStart = html.indexOf('<script>')
+  assert.ok(cardsStart < closingStart && closingStart < scriptStart, 'sentence should sit after the cards and before the script')
+  const trailing = html.slice(closingStart + closing[0].length, scriptStart)
+  assert.match(trailing, /^\s*<\/div>\s*$/, 'sentence should be the last content inside the container')
+})
